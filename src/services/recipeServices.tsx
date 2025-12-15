@@ -25,3 +25,29 @@ return data;
     }
 
 }
+
+export const getRecipesByTag = async(tag:string) =>{
+try{
+const response = await fetch(`${url}/tag/${tag}`)
+console.log('fff', `${url}/tag/${tag}`)
+const res = response.json()
+return res;
+}catch(error){
+console.log(error);
+return [];
+}
+
+}
+
+export const getRecipesByMealTag= async(meal:string)=>{
+
+try{
+const response = await fetch(`${url}/meal-type/${meal}`)
+const result = await response.json()
+return result;
+}catch(error){
+    console.log(error);
+    return[];
+}
+
+}
